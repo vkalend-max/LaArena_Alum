@@ -1,5 +1,7 @@
 package edu.masanz.da.prog.ut4.la;
 
+import java.util.Random;
+
 /**
  * Representa a cualquier personaje que puede combatir en La Arena.
  * Cada luchador tiene un nombre, unos puntos de vida y un inventario (composición)
@@ -96,6 +98,12 @@ public class Luchador implements Imprimible
     public void atacar(Luchador enemigo)
     {
         // TODO Ejercicio 3.3
+        int dano = inventario.getArmaEnUso().calcularDano();
+        System.out.printf("%s ataca a %s con %s (%d de daño).",
+                nombre, enemigo.getNombre() ,
+                inventario.getArmaEnUso().getNombre(),
+                dano);
+        enemigo.recibirDano(dano);
     }
 
     /**
