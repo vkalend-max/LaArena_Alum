@@ -1,5 +1,7 @@
 package edu.masanz.da.prog.ut4.la;
 
+import java.util.Random;
+
 /**
  * Inventario de un luchador de La Arena.
  * Guarda dos armas (de las cuales una está en uso) y una única poción de vida.
@@ -33,6 +35,10 @@ public class Inventario implements Imprimible
     public Inventario(Arma arma1, Arma arma2)
     {
         // TODO Ejercicio 2.1
+        this.arma1 = armaValida(arma1);
+        this.arma2 = armaValida(arma2);
+        this.armaEnUso = this.arma1;
+        tienePocionVida = true;
     }
 
     /**
@@ -43,6 +49,10 @@ public class Inventario implements Imprimible
     public Inventario(Arma arma1)
     {
         // TODO Ejercicio 2.1
+        this.arma1 = armaValida(arma1);
+        this.arma2 = new Arma();
+        this.armaEnUso = this.arma1;
+        tienePocionVida = true;
     }
 
     /**
@@ -51,6 +61,10 @@ public class Inventario implements Imprimible
     public Inventario()
     {
         // TODO Ejercicio 2.1
+        this.arma1 = new Arma();
+        this.arma2 = new Arma();
+        this.armaEnUso = this.arma1;
+        tienePocionVida = true;
     }
 
     /**
@@ -76,7 +90,13 @@ public class Inventario implements Imprimible
     public Arma cambiarArma()
     {
         // TODO Ejercicio 2.2 (sustituye el return null)
-        return null;
+        if (armaEnUso == arma1){
+            armaEnUso = arma2;
+        }
+        if (armaEnUso == arma2){
+            armaEnUso = arma1;
+        }
+        return armaEnUso;
     }
 
     /**
@@ -90,6 +110,9 @@ public class Inventario implements Imprimible
     public int usarPocion()
     {
         // TODO Ejercicio 2.3 (sustituye el return 0)
+        if (tienePocionVida){
+            return Dado.tirarDado(MIN_CURACION, MAX_CURACION);
+        }
         return 0;
     }
 
@@ -150,6 +173,11 @@ public class Inventario implements Imprimible
     public void setArma1(Arma arma1)
     {
         // TODO Ejercicio 2.4
+        boolean enUso = this.armaEnUso == this.arma1;
+        this.arma1 = armaValida(arma1);
+        if (enUso){
+            this.armaEnUso = this.arma1;
+        }
     }
 
     /**
@@ -169,6 +197,11 @@ public class Inventario implements Imprimible
     public void setArma2(Arma arma2)
     {
         // TODO Ejercicio 2.4
+        boolean enUso = this.armaEnUso == this.arma2;
+        this.arma2 = armaValida(arma2);
+        if (enUso){
+            this.armaEnUso = this.arma2;
+        }
     }
 
     /**
@@ -178,4 +211,5 @@ public class Inventario implements Imprimible
     {
         return tienePocionVida;
     }
+
 }

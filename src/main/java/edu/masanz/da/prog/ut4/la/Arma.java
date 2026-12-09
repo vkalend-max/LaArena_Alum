@@ -1,5 +1,7 @@
 package edu.masanz.da.prog.ut4.la;
 
+import java.util.Random;
+
 /**
  * Modela el equipamiento utilizado por un combatiente de La Arena.
  * Cada arma tiene un nombre y un daño base acotado entre 0 y {@link #MAX_DANO}.
@@ -24,6 +26,7 @@ public class Arma
     public Arma()
     {
         // TODO Ejercicio 1.1
+        this("Daga basico", DANO_POR_DEFECTO);
     }
 
     /**
@@ -36,6 +39,13 @@ public class Arma
     public Arma(String nombre, int danoBase)
     {
         // TODO Ejercicio 1.1
+        this.nombre = nombre;
+        if (esDanoValido(danoBase)){
+            this.danoBase = danoBase;
+        }else{
+            danoBase = DANO_POR_DEFECTO;
+            this.danoBase = danoBase;
+        }
     }
 
     /**
@@ -58,7 +68,7 @@ public class Arma
     public int calcularDano()
     {
         // TODO Ejercicio 1.2 (sustituye el return 0)
-        return 0;
+        return Dado.tirarDado(danoBase, MAX_DANO);
     }
 
     /**
