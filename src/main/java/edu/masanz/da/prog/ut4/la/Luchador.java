@@ -118,7 +118,7 @@ public class Luchador implements Imprimible
         // TODO Ejercicio 3.3
         int dano = inventario.getArmaEnUso().calcularDano();
         int danoTotal = dano + danoExtra;
-        System.out.printf("%s ataca a %s con %s (&d + %d = %d de daño).",
+        System.out.printf("%s ataca a %s con %s (%d + %d = %d de daño).",
                 nombre, enemigo.getNombre() ,
                 inventario.getArmaEnUso().getNombre(),
                 dano, danoExtra,
