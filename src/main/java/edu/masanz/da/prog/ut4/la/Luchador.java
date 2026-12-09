@@ -163,6 +163,13 @@ public class Luchador implements Imprimible
     public void mostrarEstado()
     {
         // TODO Ejercicio 3.5
+
+        System.out.printf(" %s | Vida: %d | Arma: %s (daño %d)\n", nombre , puntosVida
+                , inventario.getArmaEnUso().getNombre() , inventario.getArmaEnUso().getDanoBase());
+        System.out.printf("Inventario: *%s (%d) / %s (%d) | Poción de vida: %b",
+                inventario.getArma1().getNombre(), inventario.getArma1().getDanoBase(),
+                inventario.getArma2().getNombre(), inventario.getArma2().getDanoBase(),
+                inventario.tienePocionVida());
     }
 
     /**
