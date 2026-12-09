@@ -116,6 +116,14 @@ public class Luchador implements Imprimible
     public void atacar(Luchador enemigo, int danoExtra)
     {
         // TODO Ejercicio 3.3
+        int dano = inventario.getArmaEnUso().calcularDano();
+        int danoTotal = dano + danoExtra;
+        System.out.printf("%s ataca a %s con %s (&d + %d = %d de daño).",
+                nombre, enemigo.getNombre() ,
+                inventario.getArmaEnUso().getNombre(),
+                dano, danoExtra,
+                danoTotal);
+        enemigo.recibirDano(danoTotal);
     }
 
     /**
@@ -124,6 +132,9 @@ public class Luchador implements Imprimible
     public void cambiarArma()
     {
         // TODO Ejercicio 3.4
+        String cambiarArma = inventario.cambiarArma().getNombre();
+        System.out.printf("%s cambia de arma y empuña %s (daño %d).",
+                nombre, cambiarArma , inventario.getArmaEnUso().calcularDano());
     }
 
     /**
@@ -133,6 +144,15 @@ public class Luchador implements Imprimible
     public void tomarPocion()
     {
         // TODO Ejercicio 3.4
+        if (inventario.tienePocionVida()){
+            int numeroVidaAntaes = puntosVida;
+            inventario.usarPocion();
+            int puntosRecuperados = puntosVida - numeroVidaAntaes;
+            System.out.printf("%s bebe la poción de vida y recupera %d puntos de vida (vida: %d).",
+                    nombre, puntosRecuperados, puntosVida);
+        }else{
+            System.out.printf("%s busca en su inventario, pero ya no le queda poción de vida.", nombre);
+        }
     }
 
     /**
