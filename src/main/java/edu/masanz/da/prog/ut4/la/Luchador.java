@@ -73,7 +73,7 @@ public class Luchador implements Imprimible
     {
         // TODO Ejercicio 3.2
         setPuntosVida(puntosVida - cantidad);
-        System.out.printf("%s recibe %d de daño. Vida restante: %d.", nombre , cantidad, puntosVida);
+        System.out.printf("%s recibe %d de daño. Vida restante: %d.\n", nombre , cantidad, puntosVida);
     }
 
     /**
@@ -94,7 +94,7 @@ public class Luchador implements Imprimible
     {
         // TODO Ejercicio 3.3
         int dano = inventario.getArmaEnUso().calcularDano();
-        System.out.printf("%s ataca a %s con %s (%d de daño).",
+        System.out.printf("%s ataca a %s con %s (%d de daño).\n",
                 nombre, enemigo.getNombre() ,
                 inventario.getArmaEnUso().getNombre(),
                 dano);
@@ -113,7 +113,7 @@ public class Luchador implements Imprimible
         // TODO Ejercicio 3.3
         int dano = inventario.getArmaEnUso().calcularDano();
         int danoTotal = dano + danoExtra;
-        System.out.printf("%s ataca a %s con %s (%d + %d = %d de daño).",
+        System.out.printf("%s ataca a %s con %s (%d + %d = %d de daño).\n",
                 nombre, enemigo.getNombre() ,
                 inventario.getArmaEnUso().getNombre(),
                 dano, danoExtra,
@@ -128,7 +128,7 @@ public class Luchador implements Imprimible
     {
         // TODO Ejercicio 3.4
         String cambiarArma = inventario.cambiarArma().getNombre();
-        System.out.printf("%s cambia de arma y empuña %s (daño %d).",
+        System.out.printf("%s cambia de arma y empuña %s (daño %d).\n",
                 nombre, cambiarArma , inventario.getArmaEnUso().calcularDano());
     }
 
@@ -143,10 +143,10 @@ public class Luchador implements Imprimible
             int numeroVidaAntaes = puntosVida;
             inventario.usarPocion();
             int puntosRecuperados = puntosVida - numeroVidaAntaes;
-            System.out.printf("%s bebe la poción de vida y recupera %d puntos de vida (vida: %d).",
+            System.out.printf("%s bebe la poción de vida y recupera %d puntos de vida (vida: %d).\n",
                     nombre, puntosRecuperados, puntosVida);
         }else{
-            System.out.printf("%s busca en su inventario, pero ya no le queda poción de vida.", nombre);
+            System.out.printf("%s busca en su inventario, pero ya no le queda poción de vida.\n", nombre);
         }
     }
 
@@ -161,7 +161,7 @@ public class Luchador implements Imprimible
 
         System.out.printf(" %s | Vida: %d | Arma: %s (daño %d)\n", nombre , puntosVida
                 , inventario.getArmaEnUso().getNombre() , inventario.getArmaEnUso().getDanoBase());
-        System.out.printf("Inventario: *%s (%d) / %s (%d) | Poción de vida: %b",
+        System.out.printf("Inventario: *%s (%d) / %s (%d) | Poción de vida: %b\n",
                 inventario.getArma1().getNombre(), inventario.getArma1().getDanoBase(),
                 inventario.getArma2().getNombre(), inventario.getArma2().getDanoBase(),
                 inventario.tienePocionVida());
