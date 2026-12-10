@@ -110,8 +110,7 @@ public class Combate
         int turno = 0;
         // TODO 5: sustituye la condición "turno < 0" por la correcta:
         //         el combate continúa mientras los dos luchadores sigan vivos
-        boolean jugarTurnoJugadores = thorin.estaVivo() && gandalf.estaVivo();
-        while (jugarTurnoJugadores) {
+        while (thorin.estaVivo() && gandalf.estaVivo()) {
 
             // TODO 5 (cont.): incrementa el contador de turno, muestra una línea en blanco,
             //         la cabecera del turno con el formato
@@ -125,6 +124,8 @@ public class Combate
             thorin.mostrarEstado();
             System.out.println();
             gandalf.mostrarEstado();
+            gandalf.estaVivo();
+            thorin.estaVivo();
 
             // TODO 6: Thorin juega su turno contra Gandalf y, solo si Gandalf
             //         sigue vivo, Gandalf juega su turno contra Thorin
@@ -145,6 +146,8 @@ public class Combate
                 thorin.mostrarEstado();
                 System.out.println();
                 gandalf.mostrarEstado();
+                gandalf.estaVivo();
+                thorin.estaVivo();
             }
         }
 
