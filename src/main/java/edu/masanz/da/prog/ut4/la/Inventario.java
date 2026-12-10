@@ -49,10 +49,11 @@ public class Inventario implements Imprimible
     public Inventario(Arma arma1)
     {
         // TODO Ejercicio 2.1
-        this.arma1 = armaValida(arma1);
-        this.arma2 = new Arma();
-        this.armaEnUso = this.arma1;
-        tienePocionVida = true;
+//        this.arma1 = armaValida(arma1);
+//        this.arma2 = new Arma();
+//        this.armaEnUso = this.arma1;
+//        tienePocionVida = true;
+        this(arma1 , null);
     }
 
     /**
@@ -61,10 +62,11 @@ public class Inventario implements Imprimible
     public Inventario()
     {
         // TODO Ejercicio 2.1
-        this.arma1 = new Arma();
-        this.arma2 = new Arma();
-        this.armaEnUso = this.arma1;
-        tienePocionVida = true;
+//        this.arma1 = new Arma();
+//        this.arma2 = new Arma();
+//        this.armaEnUso = this.arma1;
+//        tienePocionVida = true;
+    this(null , null);
     }
 
     /**

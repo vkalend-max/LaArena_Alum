@@ -30,14 +30,9 @@ public class Luchador implements Imprimible
     {
         // TODO Ejercicio 3.1
         this.nombre = nombre;
-        this.puntosVida = puntosVida;
-        this.inventario = inventario;
-        totalLuchadores++;
         setPuntosVida(puntosVida);
-        boolean tieneInvent = this.inventario == null;
-        if (tieneInvent){
-            setInventario(inventario);
-        }
+        setInventario(inventario);
+        totalLuchadores++;
     }
 
     /**
