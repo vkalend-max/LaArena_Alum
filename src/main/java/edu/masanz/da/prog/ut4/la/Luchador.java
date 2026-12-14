@@ -127,9 +127,9 @@ public class Luchador implements Imprimible
     public void cambiarArma()
     {
         // TODO Ejercicio 3.4
-        String cambiarArma = inventario.getArmaEnUso().getNombre();
+        inventario.cambiarArma();
         System.out.printf("%s cambia de arma y empuña %s (daño %d).\n",
-                nombre, cambiarArma , inventario.getArmaEnUso().calcularDano());
+                nombre, inventario.getArmaEnUso().getNombre() , inventario.getArmaEnUso().calcularDano());
     }
 
     /**
